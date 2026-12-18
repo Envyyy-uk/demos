@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Trim and Cropper | Barber shop in Stockport</title>
+<meta name="description" content="Trim and Cropper: barber shop in Stockport. Rated 4.7 on Google.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#111110; --bg-2:#1A1917; --fg:#EDE8DF; --muted:#8F897E; --line:#2C2A27; --accent:#C9A0A0;
+    --display:"Anton", Impact, sans-serif; --sans:"Archivo", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+  .label{font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+  header{position:fixed;inset:0 0 auto;z-index:20;mix-blend-mode:difference}
+  .nav{display:flex;justify-content:space-between;align-items:center;height:80px;color:#fff}
+  .logo{font:400 22px/1 var(--display);letter-spacing:.04em;text-transform:uppercase}
+  .nav ul{display:flex;gap:40px;list-style:none;font:500 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+
+  .hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
+  .hero img{position:absolute;inset:0;filter:grayscale(.35) brightness(.55)}
+  .hero .wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:56px}
+  h1{font:400 clamp(72px,15vw,240px)/.85 var(--display);text-transform:uppercase;letter-spacing:-.01em}
+  .hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:40px;flex-wrap:wrap}
+  .hero-foot p{max-width:380px;color:#D4CEC3}
+  .btn{display:inline-flex;align-items:center;gap:12px;padding:18px 28px;background:var(--accent);color:#111;font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;border:0;cursor:pointer;transition:background .2s}
+  .btn:hover{background:var(--fg)}
+  .btn.ghost{background:none;color:var(--fg);border:1px solid var(--fg)}
+  .btn.ghost:hover{background:var(--fg);color:#111}
+
+  .ticker{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0}
+  .ticker div{display:inline-block;animation:slide 40s linear infinite;font:400 28px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  .ticker span{margin:0 28px;color:var(--accent)}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  section{padding:128px 0}
+  h2{font:400 clamp(48px,7vw,104px)/.9 var(--display);text-transform:uppercase}
+  .head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:72px}
+  .head p{color:var(--muted);max-width:440px;justify-self:end}
+
+  .services{border-top:1px solid var(--line)}
+  .svc{display:grid;grid-template-columns:80px 1fr auto auto;gap:32px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);transition:padding .3s}
+  .svc:hover{padding-left:12px}
+  .svc .n{color:var(--muted);font-variant-numeric:tabular-nums}
+  .svc h3{font:400 clamp(28px,3vw,40px)/1 var(--display);text-transform:uppercase}
+  .svc small{display:block;font:400 14px/1.4 var(--sans);color:var(--muted);margin-top:8px}
+  .svc .t{color:var(--muted);font-size:14px}
+  .svc .p{font:400 32px/1 var(--display);color:var(--accent)}
+
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .barber .ph{aspect-ratio:3/4;overflow:hidden;background:var(--bg-2)}
+  .barber img{filter:grayscale(1);transition:filter .5s,transform .8s}
+  .barber:hover img{filter:none;transform:scale(1.03)}
+  .barber h3{font:400 28px/1 var(--display);text-transform:uppercase;margin-top:20px}
+  .barber p{color:var(--muted);font-size:14px;margin-top:6px}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;min-height:640px;background:var(--bg-2)}
+  .split .ph{overflow:hidden}
+  .split .txt{padding:96px 72px;display:flex;flex-direction:column;justify-content:center}
+  blockquote{font:400 clamp(32px,3.4vw,48px)/1.05 var(--display);text-transform:uppercase;margin:24px 0 32px}
+  .stars{color:var(--accent);letter-spacing:.2em}
+
+  .book{display:grid;grid-template-columns:1fr 1fr;gap:96px}
+  .hours div{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line)}
+  .hours dt{color:var(--muted)}
+  form{display:grid;gap:20px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  input,select{width:100%;padding:16px 0;background:none;border:0;border-bottom:1px solid #4a4741;color:var(--fg);font:400 16px var(--sans);border-radius:0;color-scheme:dark}
+  select option{background:var(--bg)}
+  input:focus,select:focus{outline:none;border-color:var(--accent)}
+  .ok{color:var(--accent);display:none}
+
+  footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+
+  @media (max-width:900px){
+    .wrap{padding:0 20px}
+    .nav ul{display:none}
+    .head,.book,.split{grid-template-columns:1fr}
+    .head p{justify-self:start}
+    .svc{grid-template-columns:1fr auto;gap:8px 16px}
+    .svc .n,.svc .t{display:none}
+    .team{grid-template-columns:1fr 1fr}
+    .split .ph{height:420px}
+    .split .txt{padding:56px 20px}
+    section{padding:80px 0}
+    .book{gap:56px}
+  }
+  @media (prefers-reduced-motion:reduce){.ticker div{animation:none}}
+header{position:absolute;top:auto}.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,9,.92) 0%,rgba(10,10,9,.55) 45%,rgba(10,10,9,.15) 100%)}.hero .wrap{z-index:1}
+.demo-ribbon{background:#111;color:#eee;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:9px 16px;position:relative;z-index:30}
+.demo-ribbon b{color:#fff}
+.sample{display:inline-block;font:500 11px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;border:1px dashed currentColor;opacity:.7;margin-left:12px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="demo-ribbon">Concept website prepared for <b>Trim and Cropper</b>. Photos, prices and texts are placeholders to be replaced with yours.</div>
+
+<header><div class="wrap nav"><a href="#" class="logo">Trim and Cropper</a>
+<ul><li><a href="#services">Prices</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#book">Book</a></li></ul></div></header>
+<main>
+<div class="hero"><img src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?w=2000&q=80&auto=format&fit=crop" alt="Barbershop chair" loading="lazy">
+<div class="wrap"><p class="label">Barber shop · Stockport</p>
+<h1>Trim and Cropper</h1>
+<div class="hero-foot"><p>Fades, classic cuts and hot towel shaves in Stockport. Walk-ins welcome, or book ahead and skip the wait.</p>
+<a href="#book" class="btn">Book a chair →</a></div></div></div>
+<div class="ticker" aria-hidden="true"><div>Skin fades<span>/</span>Haircuts<span>/</span>Hot towel shave<span>/</span>Beard trims<span>/</span>Kids cuts<span>/</span>Skin fades<span>/</span>Haircuts<span>/</span>Hot towel shave<span>/</span>Beard trims<span>/</span>Kids cuts<span>/</span></div></div>
+<section id="services"><div class="wrap"><div class="head"><h2>Prices</h2><p>Sample prices <span class="sample">placeholder</span><br>Your real price list goes here.</p></div>
+<div class="services"><div class="svc"><span class="n">01</span><div><h3>Haircut</h3><small>Clipper or scissor cut, styled</small></div><span class="t"></span><span class="p">£18</span></div><div class="svc"><span class="n">02</span><div><h3>Skin fade</h3><small>Fade to the skin, line-up</small></div><span class="t"></span><span class="p">£20</span></div><div class="svc"><span class="n">03</span><div><h3>Hot towel shave</h3><small>Straight razor, hot towels</small></div><span class="t"></span><span class="p">£15</span></div><div class="svc"><span class="n">04</span><div><h3>Beard trim &amp; shape</h3><small>Line-up and oil</small></div><span class="t"></span><span class="p">£10</span></div><div class="svc"><span class="n">05</span><div><h3>Kids cut</h3><small>Under 12</small></div><span class="t"></span><span class="p">£14</span></div><div class="svc"><span class="n">06</span><div><h3>Cut + beard</h3><small>The full tidy-up</small></div><span class="t"></span><span class="p">£26</span></div></div></div></section>
+<div class="split" id="reviews"><div class="ph"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=1400&q=80&auto=format&fit=crop" alt="Barber tools" loading="lazy"></div>
+<div class="txt"><span class="stars">★★★★★</span>
+<blockquote>4.7 stars from 229 Google reviews</blockquote>
+<p class="label">Rated by customers on Google</p>
+<p style="margin-top:32px"><a class="btn ghost" href="https://www.google.com/maps/search/Trim%20and%20Cropper%2035%20Middle%20Hillgate%2C%20Stockport%20SK1%203AY" target="_blank" rel="noopener">Read the reviews</a></p></div></div>
+<section id="book"><div class="wrap book"><div><h2>Book<br>a chair</h2>
+<dl class="hours" style="margin-top:48px"><div><dt>Mon – Wed</dt><dd>9:30 – 18:00</dd></div><div><dt>Thu</dt><dd>9:30 – 19:00</dd></div><div><dt>Fri – Sat</dt><dd>9:00 – 18:00</dd></div><div><dt>Sun</dt><dd>10:00 – 16:00</dd></div><div><dt>Address</dt><dd>35 Middle Hillgate, Stockport SK1 3AY</dd></div><div><dt>Phone</dt><dd><a href="tel:+441614252142">0161 425 2142</a></dd></div></dl>
+<div style="height:320px;margin-top:32px;filter:grayscale(1) invert(.9)"><iframe title="Map" loading="lazy" style="width:100%;height:100%;min-height:380px;border:0" src="https://www.google.com/maps?q=35%20Middle%20Hillgate%2C%20Stockport%20SK1%203AY&output=embed"></iframe></div></div>
+<form id="form"><input name="name" placeholder="Name" required autocomplete="name">
+<input name="phone" type="tel" placeholder="Phone" required autocomplete="tel">
+<select name="service" aria-label="Service"><option>Haircut</option><option>Skin fade</option><option>Hot towel shave</option><option>Beard trim &amp; shape</option><option>Kids cut</option><option>Cut + beard</option></select>
+<div class="row"><input name="date" type="date" required aria-label="Date"><input name="time" type="time" required aria-label="Time"></div>
+<button class="btn" type="submit" style="justify-content:center;margin-top:16px">Request booking →</button>
+<p class="ok" role="status">Thanks! In the live site this goes straight to your phone.</p></form></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Trim and Cropper, Stockport</span><span>Concept demo, not an official website</span></div></footer>
+<script>
+const f=document.getElementById('form');
+const d=f.querySelector('input[type=date]');
+if(d){const t=new Date();d.min=new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10);}
+f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('.ok').style.display='block';f.reset();});
+</script>
+</body>
+</html>
