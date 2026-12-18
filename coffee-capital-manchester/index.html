@@ -102,6 +102,12 @@
 .demo-ribbon b{color:#fff}
 .demo-note{font:500 12px/1.4 system-ui,sans-serif;opacity:.7;margin:8px 0 0;grid-column:1/-1}
 .wa-bubble{background:#dcf8c6;color:#111;border-radius:10px 10px 10px 2px;padding:10px 12px;margin-top:8px;white-space:pre-wrap;font:400 14px/1.45 system-ui,sans-serif;text-align:left;max-width:420px;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.chips{border:0;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1;min-width:0}
+.chips legend{font:500 13px/1.4 system-ui,sans-serif;opacity:.8;margin-bottom:8px;padding:0}
+.chips legend small{opacity:.7;font-size:12px}
+.chips label{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid currentColor;border-radius:999px;font:500 14px/1.2 system-ui,sans-serif;cursor:pointer;opacity:.75;user-select:none}
+.chips label:has(input:checked){opacity:1;background:rgba(127,127,127,.22)}
+.chips input{width:auto;height:auto;margin:0;padding:0;border:0;accent-color:currentColor}
 .sample{display:inline-block;font:500 11px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;border:1px dashed currentColor;opacity:.7;margin-left:12px;vertical-align:middle}
 </style>
 </head>
@@ -146,7 +152,10 @@ const d=f.querySelector('input[type=date]');
 if(d){const t=new Date();d.min=new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10);}
 const label=el=>(el.getAttribute('aria-label')||el.placeholder||el.name||'').replace(/\s*\(optional\)/i,'');
 f.addEventListener('submit',e=>{e.preventDefault();
-  const lines=[...f.querySelectorAll('input,select,textarea')].filter(el=>el.value.trim()).map(el=>label(el)+': '+el.value.trim());
+  const groups=[...f.querySelectorAll('fieldset.chips')];
+  for(const g of groups){if(!g.querySelector('input:checked')){const ok=f.querySelector('.ok');ok.textContent='Please choose at least one option.';ok.style.display='block';return;}}
+  const lines=[...f.querySelectorAll('input:not([type=checkbox]),select,textarea')].filter(el=>el.value.trim()).map(el=>label(el)+': '+el.value.trim());
+  groups.forEach(g=>lines.splice(2,0,g.getAttribute('aria-label')+': '+[...g.querySelectorAll('input:checked')].map(i=>i.value).join(', ')));
   const msg='Hi '+CFG.biz+'! New request from your website:\n'+lines.join('\n');
   const ok=f.querySelector('.ok');ok.textContent='';
   if(CFG.wa){window.open('https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(msg),'_blank','noopener');ok.textContent='Opening WhatsApp…';}
