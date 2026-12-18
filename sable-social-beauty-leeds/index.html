@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>SABLE Social Beauty | Nails &amp; beauty in Leeds</title>
-<meta name="description" content="SABLE Social Beauty: nails &amp; beauty in Leeds. Rated 4.6 on Google.">
+<title>Concept: SABLE Social Beauty | Nails &amp; beauty in Leeds</title>
+<meta name="description" content="Concept demo website, not the official site. SABLE Social Beauty: nails &amp; beauty in Leeds. Rated 4.6 on Google.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Geologica:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -114,6 +114,7 @@
 
 .demo-ribbon{background:#111;color:#eee;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:9px 16px;position:relative;z-index:30}
 .demo-ribbon b{color:#fff}
+.demo-note{font:500 12px/1.4 system-ui,sans-serif;opacity:.7;margin:8px 0 0;grid-column:1/-1}
 .sample{display:inline-block;font:500 11px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;border:1px dashed currentColor;opacity:.7;margin-left:12px;vertical-align:middle}
 </style>
 </head>
@@ -127,22 +128,22 @@
 <div class="wrap hero"><div>
 <p class="kicker">Nails &amp; beauty · Leeds</p>
 <h1>Nails, done<br><em>properly</em></h1>
-<p class="lead">Gel, BIAB, acrylics and nail art on 17. Walk in or book your spot.</p>
+<p class="lead">Gel, BIAB, acrylics and nail art on 17 Thorntons Arcade. Walk in or book your spot.</p>
 <div class="ctas"><a href="#contact" class="btn">Book an appointment</a><a href="#services" class="btn line">Services</a></div></div>
 <div class="hero-ph"><img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=1400&q=80&auto=format&fit=crop" alt="Nail salon" loading="lazy"><div class="badge"><b>4.6 / 5</b>from 88 Google reviews</div></div></div>
 <section id="services"><div class="wrap"><div class="head"><h2>Services</h2><p>Sample price list <span class="sample">placeholder</span>. Your real prices go here.</p></div>
 <div class="tx"><div class="card"><span class="num">i.</span><h3>Gel manicure</h3><p>Shape, cuticle care, gel colour.</p><span class="from">from £25</span></div><div class="card"><span class="num">ii.</span><h3>BIAB</h3><p>Builder gel overlay on natural nails.</p><span class="from">from £32</span></div><div class="card"><span class="num">iii.</span><h3>Acrylic full set</h3><p>Any length and shape.</p><span class="from">from £35</span></div><div class="card"><span class="num">iv.</span><h3>Infills</h3><p>Gel or acrylic, within 3 weeks.</p><span class="from">from £25</span></div><div class="card"><span class="num">v.</span><h3>Gel pedicure</h3><p>Soak, scrub, gel colour.</p><span class="from">from £30</span></div><div class="card"><span class="num">vi.</span><h3>Nail art</h3><p>From simple french to full designs.</p><span class="from">from £5</span></div></div></div></section>
 <section id="contact" class="contact"><div class="wrap"><div><h2>Visit us</h2>
 <dl class="info" style="margin-top:40px"><div><dt>Address</dt><dd>17, Thorntons Arcade, Leeds LS1 6LQ</dd></div><div><dt>Mon</dt><dd>Closed</dd></div><div><dt>Tue</dt><dd>10:00 – 18:00</dd></div><div><dt>Wed – Thu</dt><dd>10:00 – 19:00</dd></div><div><dt>Fri</dt><dd>10:00 – 18:00</dd></div><div><dt>Sat</dt><dd>8:00 – 16:00</dd></div><div><dt>Sun</dt><dd>Closed</dd></div><div><dt>Phone</dt><dd><a href="tel:+441132448004">0113 244 8004</a></dd></div></dl>
-<div style="height:300px;margin-top:32px"><iframe title="Map" loading="lazy" style="width:100%;height:100%;min-height:380px;border:0" src="https://www.google.com/maps?q=17%2C%20Thorntons%20Arcade%2C%20Leeds%20LS1%206LQ&output=embed"></iframe></div></div>
+<div style="height:300px;margin-top:32px;overflow:hidden"><iframe title="Map" loading="lazy" style="display:block;width:100%;height:100%;border:0" src="https://www.google.com/maps?q=17%2C%20Thorntons%20Arcade%2C%20Leeds%20LS1%206LQ&output=embed"></iframe></div></div>
 <form id="form"><div class="row"><input name="name" placeholder="Full name" required autocomplete="name"><input name="phone" type="tel" placeholder="Phone" required autocomplete="tel"></div>
 <select name="service" aria-label="Service"><option>Gel manicure</option><option>BIAB</option><option>Acrylic full set</option><option>Infills</option><option>Gel pedicure</option><option>Nail art</option></select>
 <input name="date" type="date" required aria-label="Preferred date">
 <textarea name="note" placeholder="Anything we should know? (optional)"></textarea>
 <button class="btn" type="submit">Request appointment</button>
-<p class="ok" role="status">Thanks! In the live site this goes straight to the salon.</p></form></div></section>
+<p class="demo-note">Demo form: nothing is sent yet.</p><p class="ok" role="status">Thanks! In the live site this goes straight to the salon.</p></form></div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 SABLE Social Beauty, Leeds</span><span>Concept demo, not an official website</span></div></footer>
+<footer><div class="wrap"><span>SABLE Social Beauty, Leeds</span><span>Concept demo, not an official website</span></div></footer>
 <script>
 const f=document.getElementById('form');
 const d=f.querySelector('input[type=date]');
