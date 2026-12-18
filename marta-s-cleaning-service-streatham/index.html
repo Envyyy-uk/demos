@@ -115,6 +115,7 @@
 .demo-ribbon{background:#111;color:#eee;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:9px 16px;position:relative;z-index:30}
 .demo-ribbon b{color:#fff}
 .demo-note{font:500 12px/1.4 system-ui,sans-serif;opacity:.7;margin:8px 0 0;grid-column:1/-1}
+.wa-bubble{background:#dcf8c6;color:#111;border-radius:10px 10px 10px 2px;padding:10px 12px;margin-top:8px;white-space:pre-wrap;font:400 14px/1.45 system-ui,sans-serif;text-align:left;max-width:420px;box-shadow:0 1px 2px rgba(0,0,0,.15)}
 .sample{display:inline-block;font:500 11px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;border:1px dashed currentColor;opacity:.7;margin-left:12px;vertical-align:middle}
 </style>
 </head>
@@ -142,14 +143,23 @@
 <div class="row"><input name="postcode" placeholder="Postcode" required autocomplete="postal-code"><select name="job" aria-label="Type of job"><option>Regular cleaning</option><option>Deep clean</option><option>End of tenancy</option><option>After builders</option><option>Other</option></select></div>
 <textarea name="note" placeholder="Tell us about the job"></textarea>
 <button class="btn" type="submit">Request a quote</button>
-<p class="demo-note">Demo form: nothing is sent yet.</p><p class="ok" role="status">Thanks! In the live site this goes straight to your phone or email.</p></form></div></section>
+<p class="demo-note">Demo form: shows the WhatsApp request you would get. Nothing is sent.</p><p class="ok" role="status">Thanks! In the live site this goes straight to your phone or email.</p></form></div></section>
 </main>
 <footer><div class="wrap"><span>marta&#x27;s cleaning service, Streatham</span><span>Concept demo, not an official website</span></div></footer>
 <script>
+const CFG={"biz": "marta's cleaning service", "wa": ""};
 const f=document.getElementById('form');
 const d=f.querySelector('input[type=date]');
 if(d){const t=new Date();d.min=new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10);}
-f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('.ok').style.display='block';f.reset();});
+const label=el=>(el.getAttribute('aria-label')||el.placeholder||el.name||'').replace(/\s*\(optional\)/i,'');
+f.addEventListener('submit',e=>{e.preventDefault();
+  const lines=[...f.querySelectorAll('input,select,textarea')].filter(el=>el.value.trim()).map(el=>label(el)+': '+el.value.trim());
+  const msg='Hi '+CFG.biz+'! New request from your website:\n'+lines.join('\n');
+  const ok=f.querySelector('.ok');ok.textContent='';
+  if(CFG.wa){window.open('https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(msg),'_blank','noopener');ok.textContent='Opening WhatsApp…';}
+  else{const h=document.createElement('span');h.textContent='Demo: this message would land in your WhatsApp. Nothing was sent.';
+    const b=document.createElement('div');b.className='wa-bubble';b.textContent=msg;ok.append(h,b);}
+  ok.style.display='block';f.reset();});
 </script>
 </body>
 </html>
