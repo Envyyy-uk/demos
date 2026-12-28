@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Concept: воронка для Насти</title>
+<meta name="claude:search" content="Личный разбор воронки блога о монтаже: интерактивный телефон показывает путь от рилса до бесплатного урока, ниже калькулятор, идеи рилсов и план пилота. Коричневый, розовый и лаймовый.">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--choc:#2d1a14;--pink:#ffd6df;--lime:#d8ff2e;--paper:#fff;--soft:#f7e9ec}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--choc);font:17px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Unbounded,"Golos Text",sans-serif;font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(29px,4vw,48px)}h2{font-size:clamp(24px,3vw,36px);margin-bottom:26px}
+h3{margin:0 0 4px;font-size:18px}p{margin:0 0 14px;max-width:66ch}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1140px;margin:auto}
+.hero,.pink{background:var(--pink)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,340px);gap:clamp(28px,6vw,90px);align-items:center;justify-content:space-between}
+.hero p{margin-top:20px;font-size:18px}
+.phone{background:var(--choc);border-radius:44px;padding:11px;box-shadow:14px 16px 0 #f2a9b9;width:100%;max-width:340px;margin:auto}
+.screen{background:#fff;border-radius:34px;height:520px;display:flex;flex-direction:column;overflow:hidden}
+.top{padding:14px 18px 10px;font-weight:700;font-size:15px;border-bottom:1px solid #eedde1}
+.view{flex:1;padding:14px;display:flex;flex-direction:column;gap:10px;overflow:auto;font-size:15px;line-height:1.4}
+.reel{flex:1;border-radius:18px;background:linear-gradient(#8a4b3b,#3d211a);color:#fff;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+.reel b{background:var(--lime);color:var(--choc);padding:4px 10px;border-radius:9px;align-self:start;font-size:19px;line-height:1.25}
+.msg{padding:10px 13px;border-radius:16px;max-width:88%;background:var(--soft);white-space:pre-line}
+.me{align-self:flex-end;background:var(--choc);color:#fff}
+.lesson{border-radius:16px;background:var(--choc);color:#fff;padding:36px 16px;text-align:center;font-weight:700}
+button{font:700 16px "Golos Text",sans-serif;min-height:48px;border:0;border-radius:14px;background:var(--lime);color:var(--choc);padding:10px 16px;cursor:pointer}
+.phone button{margin:0 14px 16px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #c2185b;outline-offset:3px}
+.steps{font-size:14px;text-align:center;margin:22px 0 0!important}
+.row{display:grid;grid-template-columns:170px 1fr 1fr;gap:12px 32px;padding:20px 0;border-top:2px solid var(--choc)}
+.row p{margin:0}.row span{display:block;font-size:14px;opacity:.75}
+.fix{background:var(--lime);padding:12px 14px;border-radius:12px;align-self:start}
+.dark{background:var(--choc);color:#fff}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(28px,6vw,80px);align-items:center}
+label{display:block;margin-bottom:20px}label b{float:right}
+input[type=range]{width:100%;height:44px;accent-color:var(--lime);margin:0}
+.sum{font:600 clamp(36px,5.4vw,62px)/1.05 Unbounded,sans-serif;color:var(--lime)}
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px}.ideas p{margin:0}
+.ideas i{font-style:normal;background:var(--pink);padding:2px 8px;border-radius:7px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px 60px}ul{padding-left:20px;margin:0}li{margin-bottom:9px}
+.end{background:var(--lime)}a{color:inherit}.small{font-size:14px;margin-top:26px}
+@media(max-width:760px){.hero .in,.calc,.ideas,.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.phone{box-shadow:8px 9px 0 #f2a9b9}}
+</style>
+</head>
+<body>
+<section class="band hero"><div class="in">
+<div>
+<h1>Настя, урок у тебя уже есть. Не хватает короткой дороги к нему</h1>
+<p>Я посмотрел твой блог, оба канала, анкету и страницу оплаты. Про рилсы учить тебя не буду: ты сама это преподаёшь. Я собрал то, что стоит между просмотром и уроком.</p>
+<p>Нажимай на кнопку в телефоне. Это путь, который пройдёт твоя зрительница.</p>
+</div>
+<div><div class="phone"><div class="screen"><div class="top" id="top"></div><div class="view" id="view" aria-live="polite"></div><button id="next"></button></div></div><p class="steps" id="steps"></p></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Где сейчас теряются люди</h2>
+<div id="rows"></div>
+<p class="small">Всё по открытым данным на 28 декабря 2026. Внутренней статистики и того, что приходит в директ после кодового слова, я не вижу.</p>
+</div></section>
+
+<section class="band dark"><div class="in">
+<h2>Прикинь на своих цифрах</h2>
+<div class="calc"><div>
+<label for="v">Просмотры в месяц <b id="vo"></b><input id="v" type="range" min="100000" max="3000000" step="50000" value="900000"></label>
+<label for="a">Дошли до бота <b id="ao"></b><input id="a" type="range" min="0.1" max="2" step="0.1" value="0.3"></label>
+<label for="b">Забрали урок <b id="bo"></b><input id="b" type="range" min="10" max="90" step="5" value="60"></label>
+<label for="c">Купили интенсив за 2 990 ₽ <b id="co"></b><input id="c" type="range" min="0" max="10" step="0.5" value="2"></label>
+</div><div aria-live="polite">
+<div class="sum" id="money"></div><p>в месяц с интенсива</p>
+<p id="chain"></p>
+<p class="small">Около 900 тысяч просмотров в месяц: моя оценка по твоим последним 46 рилсам. Проценты взяты для примера, это не прогноз. Настоящие узнаем за две недели пилота.</p>
+</div></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Формат на 606 тысяч стоит вернуть сериалом</h2>
+<p>Под «если бы я монтировала для Золотого Яблока» до сих пор пишут «Урок», хотя рилсу почти два года. В последних 46 рилсах я такого разбора не нашёл. Вот шесть серий, у каждой своё слово, чтобы бот видел, какая привела людей.</p>
+<div class="ideas" id="ideas"></div>
+</div></section>
+
+<section class="band pink"><div class="in">
+<h2>Пилот на 14 дней</h2>
+<div class="two"><div><h3>Беру на себя</h3><ul>
+<li>Бот: проверяет подписку, выдаёт урок, спрашивает цель и ведёт на интенсив или в анкету</li>
+<li><a href="urok.html?src=bio">Страница урока</a> для ссылки в шапке</li>
+<li>Два напоминания тем, кто не дошёл, и отписка в одно нажатие</li>
+<li>Отчёт: какой рилс сколько людей привёл</li>
+</ul></div><div><h3>Нужно от тебя</h3><ul>
+<li>Создать бота в BotFather: он остаётся твоим</li>
+<li>Добавить его админом в канал, чтобы видел подписку</li>
+<li>Дать ссылку на урок и снять 3 рилса из списка</li>
+<li>Вставить ссылку на бота в свой автоответ в директе, текст я дам</li>
+</ul></div></div>
+</div></section>
+
+<section class="band end"><div class="in">
+<h2>Пилот бесплатно, взамен история</h2>
+<p>Прошу отметку и разрешение показать цифры как кейс. А тебе это готовый контент: «за 14 дней собрали воронку, показываю, что вышло». Если цифры понравятся, обсудим работу дальше. Если нет, бот и страница остаются у тебя.</p>
+<p><b>Ярослав</b>, делаю сайты и ботов. Напиши мне «давай» в директ: <a href="https://www.instagram.com/envyyy_05/">@envyyy_05</a></p>
+<p class="small">Личное предложение. Страница сделана не Настей и не от её имени. Concept demo, not an official website.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const flow=[
+["Рилс",`<div class="reel"><b>если бы я монтировала для Rhode</b><span>Напиши РОУД, пришлю урок: 5 шагов роста блога</span></div>`,"Написать «РОУД»"],
+["Директ",`<div class="msg me">РОУД</div><div class="msg">Лови! Урок ждёт в боте, это одно нажатие 🐆</div>`,"Открыть бота"],
+["Бот",`<div class="msg me">/start rhode</div><div class="msg">Привет! Урок «План роста блога, 5 шагов» бесплатный. Подпишись на канал, и я его открою.</div>`,"Подписалась, дай урок"],
+["Урок",`<div class="lesson">▶ План роста блога<br>через метод залетающих рилс</div><div class="msg">Готово! Чего хочешь дальше?</div><div class="msg me">Зарабатывать на монтаже</div>`,"Что дальше?"],
+["Предложение",`<div class="msg">Тогда тебе в Star Editor. Заполни предзапись, это ни к чему не обязывает.</div><div class="msg">А тем, кто выбрал «растить блог», бот предложит интенсив за 2 990 ₽.</div><div class="msg">В отчёте: +1 из рилса rhode</div>`,"Пройти ещё раз"]];
+let n=0;
+const draw=()=>{const [t,h,b]=flow[n];$("top").textContent=t;$("view").innerHTML=h;$("next").textContent=b;$("steps").textContent=`Шаг ${n+1} из ${flow.length}. Пример диалога`};
+$("next").onclick=()=>{n=(n+1)%flow.length;draw()};draw();
+$("rows").innerHTML=[
+["Шапка профиля","41,8 тыс. подписчиков","Две ссылки, обе в каналы: «лайф» и «за кадром». Про бесплатный урок ни слова.","Первая ссылка: «забрать бесплатный урок»."],
+["Урок","1100+ просмотров в мае","Сильный подарок, но живёт под одним рилсом. Новые зрители о нём не узнают.","Урок доступен из любого рилса, у каждого своё слово."],
+["Телеграм","9,17 тыс. и 1,67 тыс.","В описании канала «18-летней», а про урок и обучение ничего нет.","Бот приводит в канал после урока, в закрепе одна кнопка."],
+["Интенсив","2 990 ₽","По ссылке сразу имя, почта, телефон и «Оплатить». Что внутри, не написано.","Сначала урок, потом короткое описание и оплата."],
+["Анкета Star Editor","200+ заполнили в ноябре","Больше десяти вопросов в Google Форме. Спрос есть, но источник заявки не виден.","Бот задаёт один вопрос и отправляет в анкету тёплых."]
+].map(r=>`<div class="row"><div><h3>${r[0]}</h3><span>${r[1]}</span></div><p>${r[2]}</p><p class="fix">${r[3]}</p></div>`).join("");
+$("ideas").innerHTML=[
+["Если бы я монтировала для Rhode","Показываю готовый ролик в первые две секунды, потом три правки.","РОУД"],
+["Перемонтировала рилс подписчицы","До и после на одном экране. Разница видна без звука.","ДО"],
+["Клод смонтировал за меня","Один исходник: слева нейросеть, справа я. Угадай, где кто.","НЕЙРО"],
+["Обещала 100к до конца года. У меня 41,8","Честно, что не сработало и что меняю. Заменит старый закреп.","ПЛАН"],
+["Мой первый монтаж за деньги","Старая работа против сегодняшней. За первый месяц было 68к.","СТАРТ"],
+["Что сказал клиент и что он имел в виду","«Сделайте подинамичнее» и ещё четыре фразы. Юмор для пересылок.","КЛИЕНТ"]
+].map(r=>`<div><h3>${r[0]}</h3><p>${r[1]} Слово: <i>${r[2]}</i></p></div>`).join("");
+const f=x=>Math.round(x).toLocaleString("ru-RU"),p=x=>String(x).replace(".",",")+"%";
+const calc=()=>{const [v,a,b,c]=["v","a","b","c"].map(i=>+$(i).value);$("vo").textContent=f(v);$("ao").textContent=p(a);$("bo").textContent=p(b);$("co").textContent=p(c);
+const bot=Math.round(v*a/100),les=Math.round(bot*b/100),buy=Math.round(les*c/100);$("money").textContent=f(buy*2990)+" ₽";$("chain").textContent=`${f(bot)} в боте → ${f(les)} на уроке → покупок: ${f(buy)}`};
+for(const i of ["v","a","b","c"])$(i).oninput=calc;calc();
+}
+</script>
+</body>
+</html>

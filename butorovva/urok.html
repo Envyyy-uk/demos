@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Concept: бесплатный урок</title>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;700&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;min-height:100svh;background:#ffd6df;color:#2d1a14;font:17px/1.5 "Golos Text",system-ui,sans-serif;display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:560px;margin:auto;padding:36px 20px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+h1{font:600 clamp(31px,8.5vw,46px)/1.1 Unbounded,"Golos Text",sans-serif;margin:0;text-wrap:balance}
+p{margin:0}ul{margin:0;padding-left:20px}li{margin-bottom:6px}
+.go{display:block;text-align:center;background:#d8ff2e;color:inherit;font-weight:700;font-size:19px;padding:18px;border-radius:16px;text-decoration:none;box-shadow:0 6px 0 #2d1a14}
+.go:focus-visible{outline:3px solid #c2185b;outline-offset:4px}
+#note{background:#fff;padding:14px 16px;border-radius:14px}
+small,footer{font-size:14px}footer{padding:16px 20px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<h1>План роста блога: 5 шагов</h1>
+<p>Бесплатный урок Насти Буторовой про метод залетающих рилс. Как она набрала аудиторию после трёх лет застоя.</p>
+<ul><li>Уже посмотрели больше 1100 человек</li><li>Подойдёт, если рилсы не залетают или цифра подписчиков стоит</li><li>Без оплаты и анкет</li></ul>
+<a class="go" id="go" href="#note">Забрать урок в Telegram</a>
+<p id="note" role="status" hidden>Это демо: бот ещё не подключён. После запуска кнопка откроет его и передаст источник.</p>
+<small>Бот выдаст урок после подписки на канал. Напоминания можно отключить командой /stop.</small>
+</main>
+<footer>Concept demo, not an official website</footer>
+<script>
+{
+// Перед запуском вписать имя бота без @
+const BOT="";
+const raw=new URLSearchParams(location.search).get("src")||"site";
+const src=/^[A-Za-z0-9_-]{1,64}$/.test(raw)?raw:"site";
+const go=document.getElementById("go"),note=document.getElementById("note");
+if(BOT)go.href=`https://t.me/${BOT}?start=${src}`;
+else go.onclick=e=>{e.preventDefault();note.hidden=false;note.scrollIntoView({block:"nearest"})};
+}
+</script>
+</body>
+</html>
