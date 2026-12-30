@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Concept: що після кодового слова, для Олі</title>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@400;500;700&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2b2725;--dusk:#5d534d;--butter:#ffe48f;--rose:#ffc6d5;--hot:#e8447a;--paper:#fffdfa}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);background:var(--paper);font:500 16.5px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Sofia Sans Extra Condensed",Impact,sans-serif;font-weight:800;text-transform:uppercase;line-height:.95;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,7vw,88px)}h2{font-size:clamp(36px,4.6vw,58px);margin-bottom:22px}
+h1 span{color:var(--butter)}
+h1 em{display:block;font:400 .56em/1.15 "Marck Script",cursive;text-transform:none;margin-top:10px}
+h3{margin:0 0 6px;font-size:17px;line-height:1.35}p{margin:0 0 14px;max-width:64ch}
+section{padding:clamp(44px,6vw,84px) max(5vw,18px)}.in{max-width:1120px;margin:auto}
+.hero{color:#fff;background:radial-gradient(circle at 88% 78%,#e79a62 0,transparent 34%),linear-gradient(160deg,#8b817a,var(--dusk) 60%,#463d39)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:clamp(34px,6vw,96px);align-items:center}
+.hero p{font-size:17.5px;margin-top:22px}
+.grid{background:var(--paper) linear-gradient(#efe9e3 1px,transparent 1px) 0 0/28px 28px;background-image:linear-gradient(#f0eae4 1px,transparent 1px),linear-gradient(90deg,#f0eae4 1px,transparent 1px)}
+.phone{position:relative;width:100%;max-width:330px;margin:auto;border:9px solid #161312;border-radius:42px;background:#161312;color:var(--ink)}
+.star{position:absolute;width:74px;right:-34px;top:-30px;fill:var(--rose);transform:rotate(12deg)}
+.screen{height:530px;border-radius:33px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.top{padding:13px 18px 9px;font-weight:700;font-size:14px;border-bottom:1px solid #eee4dd}
+.view{flex:1;overflow:auto;padding:13px;display:flex;flex-direction:column;gap:9px;font-size:14.5px;line-height:1.42}
+.reel{flex:1;border-radius:16px;padding:20px 16px;color:#fff;background:radial-gradient(circle at 15% 72%,#eaa066,transparent 40%),linear-gradient(#91877f,#5a504a);display:flex;flex-direction:column;justify-content:space-between}
+.reel b{font:800 44px/.95 "Sofia Sans Extra Condensed",Impact,sans-serif;text-transform:uppercase;color:var(--butter)}
+.reel b i{display:block;font:400 30px/1.1 "Marck Script",cursive;text-transform:none;color:#fff}
+.msg{max-width:88%;padding:9px 13px;border-radius:17px;background:#f4eeea;align-self:flex-start}
+.me{align-self:flex-end;background:var(--rose)}
+.file{border-radius:16px;padding:26px 16px;background:var(--butter);font-weight:700;text-align:center}
+button{font:700 15.5px Montserrat,sans-serif;min-height:48px;margin:0 13px 14px;padding:10px 16px;border:0;border-radius:99px;background:var(--hot);background:#c92660;color:#fff;cursor:pointer}
+:is(button,input,a):focus-visible{outline:3px solid #c92660;outline-offset:3px}
+.phone button:focus-visible{outline-color:var(--ink)}
+.steps{text-align:center;font-size:14px!important;margin:16px auto 0!important}
+table{width:100%;border-collapse:collapse}
+th{font-size:14px;text-align:left;padding:0 18px 10px 0}td{padding:16px 18px 16px 0;border-top:1.5px solid var(--ink);vertical-align:top}
+.words td:first-child{font:800 30px/1 "Sofia Sans Extra Condensed",Impact,sans-serif}
+.words td:last-child b{background:var(--butter);padding:3px 11px;border-radius:99px}
+.fix td:first-child{font-weight:700;width:18%}.fix td:last-child{background:var(--rose);padding:16px;width:41%}
+.dusk{background:var(--dusk);color:#fff}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:24px clamp(30px,6vw,84px);align-items:center}
+label{display:block;margin-bottom:16px}label b{float:right}
+input{width:100%;height:44px;margin:0;accent-color:var(--butter)}
+.sum{font:800 clamp(76px,11vw,132px)/.9 "Sofia Sans Extra Condensed",Impact,sans-serif;color:var(--butter)}
+.ideas{columns:2;column-gap:56px}.ideas div{break-inside:avoid;padding-bottom:26px}.ideas p{margin:0}
+.ideas i{font-style:normal;font-weight:700;background:var(--rose);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px 60px}ul{margin:0;padding-left:19px}li{margin-bottom:9px}
+.butter{background:var(--butter)}.end{background:var(--rose)}
+a{color:inherit;overflow-wrap:anywhere}.small{font-size:14px;margin-top:24px}
+@media(max-width:780px){.hero .in,.calc,.two{grid-template-columns:minmax(0,1fr)}.ideas{columns:1}.star{right:-8px}
+.fix,.fix tbody,.fix tr,.fix td{display:block;width:auto!important}.fix thead{display:none}.fix td{border:0;padding:6px 0}.fix tr{border-top:1.5px solid var(--ink);padding:14px 0}.fix td:last-child{padding:12px 14px;margin-top:6px}
+.fix td:nth-child(2)::before{content:"Зараз: ";font-weight:700}.fix td:last-child::before{content:"Зміниться: ";font-weight:700}
+.words td,.words th{padding-right:8px;font-size:14px}.words th{font-size:12.5px}.words td:last-child,.words th:last-child{padding-right:0}.words td:first-child{font-size:24px}}
+</style>
+</head>
+<body>
+<section class="hero"><div class="in">
+<div>
+<h1>Ви точно чули: <span>«напиши кодове слово»</span><em>а що після нього?</em></h1>
+<p>Олю, слова в тебе вже працюють, і налаштовувати їх ти сама вчиш інших. Тому про SendPulse я мовчу. Я зібрав наступний крок: від слова до каналу, від каналу до міні-курсу.</p>
+<p>Натискай кнопку в телефоні. Це шлях дівчини, яка написала «ЧИТКОД».</p>
+</div>
+<div><div class="phone"><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0c5 34 16 45 50 50-34 5-45 16-50 50-5-34-16-45-50-50 34-5 45-16 50-50z"/></svg><div class="screen"><div class="top" id="top"></div><div class="view" id="view" aria-live="polite"></div><button id="next"></button></div></div><p class="steps" id="steps"></p></div>
+</div></section>
+
+<section class="grid"><div class="in">
+<h2>Найгарячіше слово: «ЧИТКОД»</h2>
+<p>Порівняв чотири твої слова. Рілс із «ЧАТИК» подивилися у 20 разів більше. Але на тисячу переглядів «ЧИТКОД» зібрав у 16 разів більше коментарів.</p>
+<table class="words"><thead><tr><th>Слово</th><th>Перегляди</th><th>Коментарі</th><th>На 1000 переглядів</th></tr></thead><tbody>
+<tr><td>ЧИТКОД</td><td>9 728</td><td>238</td><td><b>24,5</b></td></tr>
+<tr><td>КАПКАТ</td><td>5 903</td><td>78</td><td><b>13,2</b></td></tr>
+<tr><td>СНІГ</td><td>13 тис.</td><td>48</td><td><b>3,7</b></td></tr>
+<tr><td>ЧАТИК</td><td>200 тис.</td><td>290</td><td><b>1,5</b></td></tr>
+</tbody></table>
+<p class="small">Відкриті цифри на 28 грудня 2026. У коментарях є і твої відповіді, тож людей менше. Що приходить у дірект після слова, я не перевіряв.</p>
+</div></section>
+
+<section><div class="in">
+<h2>Де губляться люди</h2>
+<table class="fix"><thead><tr><th>Крок</th><th>Зараз</th><th>Що зміниться</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="small">Дивився профіль, 45 останніх рілсів, канал, сайт курсу й сторінку оплати. Твоєї внутрішньої статистики я не бачу.</p>
+</div></section>
+
+<section class="dusk"><div class="in">
+<h2>Прикинь на своїх цифрах</h2>
+<div class="calc"><div>
+<label for="v">Перегляди за місяць <b id="vo"></b><input id="v" type="range" min="50000" max="2000000" step="10000" value="180000"></label>
+<label for="a">Дійшли до бота <b id="ao"></b><input id="a" type="range" min="0.1" max="3" step="0.1" value="0.5"></label>
+<label for="b">Забрали читкоди <b id="bo"></b><input id="b" type="range" min="10" max="90" step="5" value="60"></label>
+<label for="c">Купили міні-курс за 25€ <b id="co"></b><input id="c" type="range" min="0" max="10" step="0.5" value="2"></label>
+<label for="d">Консультації за 150€ <b id="do"></b><input id="d" type="range" min="0" max="8" step="1" value="1"></label>
+</div><div aria-live="polite">
+<div class="sum" id="money"></div><p>за місяць через бота</p>
+<p id="chain"></p>
+<p class="small">Приблизно 180 тисяч переглядів зібрали 13 рілсів за останні 30 днів. Решта чисел узята для прикладу, це не прогноз. Справжні покаже пілот.</p>
+</div></div>
+</div></section>
+
+<section class="grid"><div class="in">
+<h2>Шість рілсів, у кожного своє слово</h2>
+<p>Тут твої формати, які вже спрацювали. У пілоті всі слова ведуть до одного списку читкодів, а бот показує, з якого рілса люди обирають курс.</p>
+<div class="ideas" id="ideas"></div>
+</div></section>
+
+<section class="butter"><div class="in">
+<h2>Пілот на 10 днів</h2>
+<p>Зручний час: після «золотого тижня» і до Венеції, наприклад з 8 до 17 січня.</p>
+<div class="two"><div><h3>Беру на себе</h3><ul>
+<li>Бот: перевіряє підписку, віддає читкоди, питає про ціль і веде до міні-курсу чи консультації</li>
+<li><a href="urok.html?src=bio">Сторінка з читкодами</a> для посилання в шапці</li>
+<li>До двох нагадувань і відписка однією командою</li>
+<li>Звіт: яке слово скільки людей привело</li>
+</ul></div><div><h3>Потрібно від тебе</h3><ul>
+<li>Створити бота в BotFather: він і база залишаються твоїми</li>
+<li>Додати його адміном у канал, щоб бачив підписку</li>
+<li>Дати посилання на список і зняти 3 рілси</li>
+<li>Вставити посилання на бота у відповідь SendPulse, текст я дам</li>
+</ul></div></div>
+<p class="small">Якщо тобі зручніше тримати все в SendPulse, подивимося, що з цього можна зібрати там.</p>
+</div></section>
+
+<section class="end"><div class="in">
+<h2>Безкоштовно за відмітку й кейс</h2>
+<p>За пілот прошу відмітку і дозвіл показати цифри. А в тебе буде друга частина рілса про чат-бота: що сталося після кодового слова. Сподобається, обговоримо роботу далі. Ні, бот і сторінка все одно твої.</p>
+<p><b>Ярослав</b>, роблю сайти й ботів. Напиши мені в дірект <a href="https://www.instagram.com/envyyy_05/">@envyyy_05</a> кодове слово. Яке? «КОДОВЕ СЛОВО».</p>
+<p class="small">Особиста пропозиція. Сторінку зробила не Оля і не від її імені. Concept demo, not an official website.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const flow=[
+["Рілс",`<div class="reel"><b>6 читкодів<i>ChatGPT</i></b><span>Пиши «ЧИТКОД» у коментарях і забирай список</span></div>`,"Написати «ЧИТКОД»"],
+["Дірект",`<div class="msg me">ЧИТКОД</div><div class="msg">Лови 💌 Список чекає в боті, це один дотик</div>`,"Відкрити бота"],
+["Бот",`<div class="msg me">/start chytkod</div><div class="msg">Привіт! Тут читкоди ChatGPT для блогу. Підпишись на канал, і я одразу відкрию список.</div>`,"Підписалась, давай"],
+["Читкоди",`<div class="file">Читкоди ChatGPT<br>для твого блогу</div><div class="msg">Готово! А чого ти хочеш далі?</div><div class="msg me">Навчитися монтажу</div>`,"Що далі?"],
+["Пропозиція",`<div class="msg">Тоді тобі в міні-курс по CapCut: 20 відеоуроків за 25€.</div><div class="msg">А тим, хто обрав «розібрати мій блог», бот покаже консультацію за 150€.</div><div class="msg">У твоєму звіті: +1 зі слова chytkod</div>`,"Пройти ще раз"]];
+let n=0;
+const draw=()=>{const [t,h,b]=flow[n];$("top").textContent=t;$("view").innerHTML=h;$("next").textContent=b;$("steps").textContent=`Крок ${n+1} з ${flow.length}. Приклад діалогу`};
+$("next").onclick=()=>{n=(n+1)%flow.length;draw()};draw();
+$("rows").innerHTML=[
+["Після слова","Людина отримує список. Чи є далі місток до курсу, збоку не видно.","Бот віддає список і ставить одне питання: монтаж чи розбір блогу."],
+["Канал, 2,99 тис.","Під «ЧИТКОД» дівчина пише, що давно в каналі, але знайти список не змогла.","Список завжди лежить у боті. Гортати канал не треба."],
+["Шапка профілю","«Телеграм про контент» і «курс по монтажу». Безкоштовного подарунка серед посилань немає.","Перше посилання: «забрати читкоди ChatGPT»."],
+["Міні-курс, 25€","На сайті він CapCut Creator, на оплаті Content Lab. Уроків то 20, то 21. Відгуки є в актуальному, а на сайті я їх не знайшов.","Одна назва, одне число і твої справжні відгуки біля кнопки."],
+["Облік","Різні слова є. Скільки людей від кожного дійшло до курсу, збоку не видно.","Команда /stats: слово, скільки зайшло, забрало список і що обрало."]
+].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+$("ideas").innerHTML=[
+["Ви точно чули «напиши кодове слово». Частина 2","Показуєш, що відбувається після слова: бот, список, вибір. Перша частина зібрала 167 тисяч.","ДАЛІ"],
+["ChatGPT знову змінив обличчя","Те саме фото з кодом і без. Продовження рілса на 200 тисяч.","ОБЛИЧЧЯ"],
+["Топ 5 серіалів 2026","Торішній топ має 977 тисяч. Цього разу шостим пунктом: як змонтувати такий рілс.","СЕРІАЛ"],
+["Рейтинг моїх дебільних монтажів","Старі ролики від «ну таке» до «навіщо». Наприкінці той самий кадр сьогодні.","МОНТАЖ"],
+["Таку х&йню мені ще не дарували. Тепер нормальний подарунок","Продовження історії на 86 тисяч. Подарунок для глядачок: твої читкоди.","ПОДАРУНОК"],
+["Один кадр з Варшави, три монтажі","Спокійний, динамічний і як для бренду. Нехай обирають у коментарях.","КАДР"]
+].map(r=>`<div><h3>${r[0]}</h3><p>${r[1]} Слово: <i>${r[2]}</i></p></div>`).join("");
+const f=x=>Math.round(x).toLocaleString("uk-UA"),p=x=>String(x).replace(".",",")+"%";
+const calc=()=>{const [v,a,b,c,d]=["v","a","b","c","d"].map(i=>+$(i).value);$("vo").textContent=f(v);$("ao").textContent=p(a);$("bo").textContent=p(b);$("co").textContent=p(c);$("do").textContent=d;
+const bot=Math.round(v*a/100),got=Math.round(bot*b/100),buy=Math.round(got*c/100);$("money").textContent=f(buy*25+d*150)+"€";$("chain").textContent=`${f(bot)} у боті → ${f(got)} зі списком → міні-курсів: ${f(buy)}, консультацій: ${d}`};
+for(const i of ["v","a","b","c","d"])$(i).oninput=calc;calc();
+}
+</script>
+</body>
+</html>

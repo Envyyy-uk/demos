@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Concept: безкоштовний пак 5+5+5</title>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;600;800&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;min-height:100svh;background:#cfe3fb;color:#5f1f17;font:17px/1.5 Geologica,system-ui,sans-serif;display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:560px;margin:auto;padding:32px 20px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+h1{font-weight:800;font-size:clamp(36px,10vw,54px);line-height:1.02;letter-spacing:-.03em;margin:0}
+h1 em{font:italic 500 1.08em/1 "Playfair Display",serif;color:#c93a00;letter-spacing:0;font-variant-numeric:lining-nums}
+p,ul{margin:0}ul{list-style:none;padding:0;display:grid;gap:8px}
+li{background:#fff;padding:12px 16px;display:flex;gap:14px;align-items:center}
+li b{font-weight:800;font-size:26px;line-height:1}
+.go{display:block;text-align:center;background:#5f1f17;color:#fff;font-weight:600;font-size:19px;padding:18px;border-radius:999px;text-decoration:none}
+.go:hover{background:#7b2a20}.go:focus-visible{outline:3px solid #c93a00;outline-offset:4px}
+#note{background:#fbf3e7;padding:14px 16px}
+small,footer{font-size:14px}footer{padding:16px 20px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<h1>Пак для відео <em>5+5+5</em></h1>
+<p>Настя, PRO.МОНТАЖ. Три добірки з її каналу в одному місці, щоб не гортати стрічку.</p>
+<ul>
+<li><b>5</b><span>не банальних поєднань кольорів для відео й каруселей</span></li>
+<li><b>5</b><span>ідей для відео, які легко повторити</span></li>
+<li><b>5</b><span>шрифтів із готовими файлами (англійські)</span></li>
+</ul>
+<a class="go" id="go" href="#note">Забрати пак у Telegram</a>
+<p id="note" role="status" hidden>Це демо: бот ще не підключений. Після запуску кнопка відкриє його і передасть джерело.</p>
+<small>Безкоштовно, без анкет. Бот надішле пак після підписки на канал. Нагадування вимикаються командою /stop.</small>
+</main>
+<footer>Concept demo, not an official website</footer>
+<script>
+{
+// Перед запуском вписати ім'я бота без @
+const BOT="";
+const raw=new URLSearchParams(location.search).get("src")||"site";
+const src=/^[A-Za-z0-9_-]{1,64}$/.test(raw)?raw:"site";
+const go=document.getElementById("go"),note=document.getElementById("note");
+if(BOT)go.href=`https://t.me/${BOT}?start=${src}`;
+else go.onclick=e=>{e.preventDefault();note.hidden=false;note.scrollIntoView({block:"nearest"})};
+}
+</script>
+</body>
+</html>

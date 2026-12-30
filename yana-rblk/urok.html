@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Concept: безкоштовний мінікурс</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;min-height:100svh;background:#c6d6e2;color:#4a3128;font:17px/1.5 Montserrat,system-ui,sans-serif;display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:580px;margin:auto;padding:32px 20px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+h1{font:400 clamp(32px,8.6vw,50px)/1.1 "Tenor Sans",Montserrat,sans-serif;margin:0;text-wrap:balance}
+p{margin:0}ol{list-style:none;margin:0;padding:0;background:#fbf9f8;border-radius:18px}
+li{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:14px 18px}li+li{border-top:1px solid #dbe4eb}
+li b{font:400 28px/1 "Tenor Sans",sans-serif}li span:last-child{font-size:14px}
+.go{display:block;text-align:center;background:#4a3128;color:#fff;font-weight:700;font-size:18px;padding:18px;border-radius:99px;text-decoration:none}
+.go:hover{background:#623f33}.go:focus-visible{outline:3px solid #b3266e;outline-offset:4px}
+#note{background:#ffe1ef;padding:14px 18px;border-radius:14px}
+small,footer{font-size:14px}footer{padding:16px 20px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<h1>Монтаж з нуля: 3 безкоштовні уроки</h1>
+<p>Мінікурс Яни Рибалки: від першого знайомства з монтажем до роботи з клієнтами.</p>
+<ol>
+<li><b>1</b><span>Як почати заробляти на монтажі з нуля</span><span>15 хв</span></li>
+<li><b>2</b><span>Практика: прийоми, з якими відео виглядає дорожче</span><span>29 хв</span></li>
+<li><b>3</b><span>Продаж і упаковка своїх послуг</span><span>19 хв</span></li>
+</ol>
+<a class="go" id="go" href="#note">Забрати уроки в Telegram</a>
+<p id="note" role="status" hidden>Це демо: бот ще не підключений. Після запуску кнопка відкриє його й передасть джерело.</p>
+<small>Бот відкриє уроки після підписки на канал. Він зберігає твій Telegram ID, джерело й вибір. Нагадування можна вимкнути командою /stop, а щоб видалити дані, напиши Яні в Instagram.</small>
+</main>
+<footer>Concept demo, not an official website</footer>
+<script>
+{
+// Перед запуском вписати ім'я бота без @
+const BOT="";
+const raw=new URLSearchParams(location.search).get("src")||"site";
+const src=/^[A-Za-z0-9_-]{1,64}$/.test(raw)?raw:"site";
+const go=document.getElementById("go"),note=document.getElementById("note");
+if(BOT)go.href=`https://t.me/${BOT}?start=${src}`;
+else go.onclick=e=>{e.preventDefault();note.hidden=false;note.scrollIntoView({block:"nearest"})};
+}
+</script>
+</body>
+</html>

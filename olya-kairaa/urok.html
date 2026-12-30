@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Concept: читкоди ChatGPT для блогу</title>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@500;700&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;min-height:100svh;color:#fff;background:radial-gradient(circle at 12% 84%,#d98a55 0,transparent 36%),linear-gradient(165deg,#81776f,#5d534d 55%,#443b37) fixed;font:500 17px/1.55 Montserrat,system-ui,sans-serif;display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:560px;margin:auto;padding:36px 20px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+h1{font:800 clamp(64px,19vw,112px)/.88 "Sofia Sans Extra Condensed",Impact,sans-serif;text-transform:uppercase;color:#ffe48f;margin:0}
+h1 span{display:block;font:400 .5em/1.15 "Marck Script",cursive;text-transform:none;color:#fff}
+p{margin:0}ul{margin:0;padding-left:20px}li{margin-bottom:6px}
+.go{display:block;text-align:center;background:#ffc6d5;color:#2b2725;font-weight:700;font-size:18px;padding:18px;border-radius:99px;text-decoration:none}
+.go:focus-visible{outline:3px solid #ffe48f;outline-offset:4px}
+#note{background:#fffdfa;color:#2b2725;padding:14px 16px;border-radius:16px}
+small,footer{font-size:14px}footer{padding:16px 20px;text-align:center;background:#443b37}
+</style>
+</head>
+<body>
+<main>
+<h1>Читкоди<span>ChatGPT для твого блогу</span></h1>
+<p>Безкоштовний список команд від Олі, який просять у коментарях словом «ЧИТКОД».</p>
+<ul><li>Для тих, хто веде блог і застряг на ідеях</li><li>Команди можна скопіювати й одразу спробувати</li><li>Без оплати й анкет</li></ul>
+<a class="go" id="go" href="#note">Забрати читкоди в Telegram</a>
+<p id="note" role="status" hidden>Це демо: бот ще не підключений. Після запуску кнопка відкриє його і передасть джерело.</p>
+<small>Бот відкриє список після підписки на канал. Нагадування вимикає команда /stop.</small>
+</main>
+<footer>Concept demo, not an official website</footer>
+<script>
+{
+// Перед запуском вписати ім'я бота без @
+const BOT="";
+const raw=new URLSearchParams(location.search).get("src")||"site";
+const src=/^[A-Za-z0-9_-]{1,64}$/.test(raw)?raw:"site";
+const go=document.getElementById("go"),note=document.getElementById("note");
+if(BOT)go.href=`https://t.me/${BOT}?start=${src}`;
+else go.onclick=e=>{e.preventDefault();note.hidden=false;note.scrollIntoView({block:"nearest"})};
+}
+</script>
+</body>
+</html>

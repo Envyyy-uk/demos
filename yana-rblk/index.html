@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Concept: воронка для Яни</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;1,500&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#c6d6e2;--sky2:#a9c0d1;--choc:#4a3128;--rose:#ffe1ef;--paper:#fbf9f8;--clip:#23766f;--clip2:#c2543c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--choc);font:17px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Tenor Sans",Montserrat,sans-serif;font-weight:400;line-height:1.14;margin:0;text-wrap:balance}
+h1{font-size:clamp(31px,4.4vw,54px)}h2{font-size:clamp(26px,3.2vw,40px);margin-bottom:18px}
+h3{margin:0 0 6px;font-size:18px;line-height:1.35}p{margin:0 0 14px;max-width:64ch}
+a{color:inherit}
+.band{padding:clamp(40px,5.5vw,80px) max(5vw,18px)}.in{max-width:1120px;margin:auto}
+.sky{background:var(--sky)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:32px clamp(32px,7vw,100px);align-items:center}
+.hero p{margin-top:18px}
+.phone{background:#fff;border-radius:38px;padding:10px;width:100%;max-width:330px;margin:auto;box-shadow:0 24px 50px -22px #4a312899}
+.screen{background:var(--paper);border-radius:29px;height:500px;display:flex;flex-direction:column;overflow:hidden}
+.top{padding:14px 18px 10px;font-weight:700;font-size:15px;text-align:center;border-bottom:1px solid #e7dedb}
+.view{flex:1;padding:14px;display:flex;flex-direction:column;gap:10px;overflow:auto;font-size:15px;line-height:1.42}
+.reel{flex:1;border-radius:18px;background:var(--rose);padding:20px 16px;display:flex;flex-direction:column;justify-content:space-between}
+.reel b{font:400 31px/1.1 "Tenor Sans",sans-serif}
+.reel em{align-self:start;background:#fff;border-radius:99px;padding:7px 14px}
+.msg{padding:10px 13px;border-radius:16px;max-width:90%;background:var(--sky);white-space:pre-line}
+.me{align-self:flex-end;background:var(--choc);color:#fff}
+.les{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--sky2);border-radius:12px;padding:9px 12px}
+.les i{font:400 25px "Tenor Sans",sans-serif;width:22px}
+button{font:700 16px Montserrat,sans-serif;min-height:50px;border:0;border-radius:99px;background:var(--choc);color:#fff;padding:10px 18px;cursor:pointer}
+.phone button{margin:0 14px 16px}button:hover{background:#623f33}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #b3266e;outline-offset:3px}
+.tl{grid-column:1/-1;background:#1f2226;border-radius:14px;padding:12px;color:#fff}
+.tl ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.tl li button{width:100%;min-height:48px;border-radius:6px;background:var(--clip);font-size:14px;font-weight:600;padding:6px;line-height:1.2}
+.tl li:nth-child(even) button{background:var(--clip2)}
+.tl li button:not([aria-current]){background:#3b4148}.tl button[aria-current]{box-shadow:inset 3px 0 0 #fff}
+.tl p{font-size:14px;margin:10px 2px 0;max-width:none}
+.head,.row{display:grid;grid-template-columns:190px 1fr 1fr;gap:10px 28px}
+.head{font-style:italic;font-weight:500;color:#456478;font-size:20px;margin-top:28px;padding-bottom:8px}
+.row{padding:18px 0;border-top:1px solid var(--sky2)}.row p{margin:0}
+.row span{display:block;font-size:14px}.new{background:var(--rose);border-radius:14px;padding:12px 16px;align-self:start}
+.bars{display:grid;gap:10px;margin:26px 0 14px}
+.bars div{display:grid;grid-template-columns:84px 1fr;align-items:center;gap:12px}
+.bars i{display:block;font-style:normal;font-weight:700;color:#fff;background:var(--choc);border-radius:6px;padding:9px 12px;min-width:58px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:24px clamp(32px,6vw,80px);align-items:center;margin-top:24px}
+label{display:block;margin-bottom:18px}label b{float:right}
+input[type=range]{width:100%;height:44px;accent-color:var(--choc);margin:0}
+.sum{font:400 clamp(44px,6.4vw,76px)/1 "Tenor Sans",sans-serif}
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;margin-top:28px}.ideas p{margin:0}
+.ideas b{background:var(--rose);padding:2px 10px;border-radius:99px;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px}ul{padding-left:20px;margin:0}li{margin-bottom:8px}.tl li{margin:0}
+.rose{background:var(--rose)}.small{font-size:14px}
+@media(max-width:780px){.hero,.calc,.ideas,.two,.row{grid-template-columns:minmax(0,1fr)}.head{display:none}.row p:before{content:"до: ";font-style:italic;color:#456478}.row .new:before{content:"після: "}.tl li button{font-size:12px;padding:4px 2px}}
+</style>
+</head>
+<body>
+<section class="band sky"><div class="in hero">
+<div>
+<h1>Яно, люди пишуть твої кодові слова. Далі шлях обривається</h1>
+<p>Я пройшов його як майбутня учениця: рілси, мінікурс, обидві анкети, сайт академії, сторінка оплати. Монтажу й контенту тебе не вчу, це твоя територія. Я роблю технічну частину між коментарем і навчанням.</p>
+<p>Натискай кнопку в телефоні або кліпи на таймлайні. Так це виглядатиме для глядачки.</p>
+</div>
+<div class="phone"><div class="screen"><div class="top" id="top"></div><div class="view" id="view" aria-live="polite"></div><button id="next"></button></div></div>
+<div class="tl"><ol id="clips"></ol><p id="note"></p></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Твій формат «до / після», тільки для воронки</h2>
+<div class="head"><span></span><span>до:</span><span>після:</span></div>
+<div id="rows"></div>
+<p class="small">Відкриті дані на 28 грудня 2026. Твоїх переглядів, директу та внутрішньої статистики я не бачу. Автовідповідь у директі, схоже, вже працює, її не чіпаємо.</p>
+</div></section>
+
+<section class="band sky"><div class="in">
+<h2>До третього уроку доходить приблизно кожна четверта</h2>
+<p>А він якраз про продаж і упаковку послуг, тобто найближчий до академії. Перегляди мінікурсу на YouTube:</p>
+<div class="bars">
+<div><span>Урок 1</span><i style="width:100%">624</i></div>
+<div><span>Урок 2</span><i style="width:63.6%">397</i></div>
+<div><span>Урок 3</span><i style="width:26.3%">164</i></div>
+</div>
+<p class="small">Це перегляди, а не унікальні люди, тож частка приблизна.</p>
+<div class="calc"><div>
+<label for="v">Написали кодове слово за місяць <b id="vo"></b><input id="v" type="range" min="50" max="1000" step="10" value="160"></label>
+<label for="a">Почали мінікурс <b id="ao"></b><input id="a" type="range" min="10" max="100" step="5" value="60"></label>
+<label for="b">Дійшли до уроку 3 <b id="bo"></b><input id="b" type="range" min="10" max="90" step="1" value="40"></label>
+<label for="c">Купили навчання після уроку 3 <b id="co"></b><input id="c" type="range" min="0" max="20" step="1" value="5"></label>
+<label for="d">Середній чек, грн <b id="do"></b><input id="d" type="range" min="1000" max="13000" step="1" value="5888"></label>
+</div><div aria-live="polite">
+<div class="sum" id="reach"></div>
+<p id="cmp"></p><p id="money"></p>
+<p class="small">160 людей: моя груба оцінка за коментарями останніх чотирьох тижнів без твоїх відповідей. 5 888 грн: тариф PRO з торішньої сторінки оплати. Решта відсотків узята для прикладу, це не прогноз. Справжні покаже пілот.</p>
+</div></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Шість рілсів під новий потік</h2>
+<p>Рілс зі словом МОНТАЖ зібрав 491 коментар. Звичайний твій рілс збирає близько 8. ФОН ти виклала двічі, і вдруге прийшло майже стільки ж: 119 і 109. Тож вдалі формати можна повторювати, а в кожного слова буде своє посилання.</p>
+<div class="ideas" id="ideas"></div>
+</div></section>
+
+<section class="band rose"><div class="in">
+<h2>Пілот на 10 днів</h2>
+<div class="two"><div><h3>Роблю я</h3><ul>
+<li>Бот: перевіряє підписку, видає всі три уроки й питає, з нуля людина чи вже монтує</li>
+<li>Новеньких веде в передзапис, а тих, хто вже монтує, на безкоштовну консультацію</li>
+<li><a href="urok.html?src=bio">Сторінка мінікурсу</a> для шапки</li>
+<li>До двох нагадувань і вимкнення однією командою</li>
+<li>Звіт: яке слово скільки людей привело</li>
+</ul></div><div><h3>Потрібно від тебе</h3><ul>
+<li>Створити бота в BotFather, він і база лишаються твоїми</li>
+<li>Відкрити публічний Telegram-канал і додати бота адміном</li>
+<li>Вставити посилання на бота у свою автовідповідь, текст дам</li>
+<li>Зняти 3 рілси зі списку</li>
+</ul></div></div>
+</div></section>
+
+<section class="band sky"><div class="in">
+<h2>Пілот безкоштовний, натомість історія</h2>
+<p>Прошу відмітку й дозвіл показати цифри як кейс. Для тебе це теж контент: «до / після», тільки з воронкою. Якщо цифри сподобаються, домовимось про роботу далі. Якщо ні, бот і сторінка залишаються в тебе.</p>
+<p><b>Ярослав</b>, роблю сайти й ботів. Напиши мені «давай» у директ: <a href="https://www.instagram.com/envyyy_05/">@envyyy_05</a></p>
+<p class="small">Особиста пропозиція. Сторінку зробила не Яна, і вона не від її імені. Concept demo, not an official website.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const flow=[
+["Рілс",`<div class="reel"><b>Чому твій ролик виглядає не так професійно?</b><em>пиши слово ОКУЛЯРИ</em></div>`,"Написати «ОКУЛЯРИ»","Слово залишається твоїм. Змінюється тільки те, що буде після нього."],
+["Директ",`<div class="msg me">Окуляри</div><div class="msg">Лови 🩷 Подкаст тут, а в боті на тебе чекає ще й безкоштовний мінікурс.</div>`,"Відкрити бота","Твоя автовідповідь та сама, у ній з'являється одне посилання."],
+["Бот",`<div class="msg me">/start okuliary</div><div class="msg">Привіт! 🎬 Тут мінікурс Яни: 3 уроки. Підпишись на канал, і я одразу відкрию.</div>`,"Підписалась, дай мінікурс","Людина вже у твоєму Telegram, а не лише в коментарях."],
+["Уроки",`<div class="les"><i>1</i>Як почати заробляти на монтажі</div><div class="les"><i>2</i>Практика й прийоми</div><div class="les"><i>3</i>Продаж і упаковка послуг</div><div class="msg">А де ти зараз?</div><div class="msg me">Починаю з нуля</div>`,"Що далі?","Усі три уроки в одному місці. Хто не вибрав відповідь, за 2 дні отримає нагадування про третій."],
+["Набір",`<div class="msg">Тоді тобі в Академію монтажу. Заповни передзапис на новий потік.</div><div class="msg">А тим, хто вже монтує, бот запропонує безкоштовну консультацію з твоєю командою.</div><div class="msg">У звіті: okuliary +1</div>`,"Пройти ще раз","Ти бачиш, який рілс привів людину."]];
+$("clips").innerHTML=flow.map((f,i)=>`<li><button type="button" data-i="${i}">${f[0]}</button></li>`).join("");
+const draw=n=>{const [t,h,b,s]=flow[n];$("top").textContent=t;$("view").innerHTML=h;$("view").scrollTop=0;$("next").textContent=b;$("next").onclick=()=>draw((n+1)%flow.length);$("note").textContent=`Крок ${n+1} з ${flow.length}, приклад діалогу. ${s}`;
+document.querySelectorAll("#clips button").forEach((x,i)=>i===n?x.setAttribute("aria-current","step"):x.removeAttribute("aria-current"))};
+$("clips").onclick=e=>{const b=e.target.closest("button");if(b)draw(+b.dataset.i)};draw(0);
+$("rows").innerHTML=[
+["Threads","916 підписників","Посилання веде на сайт академії, а там «Вступити» відкриває оплату зі штампом «Розпродано». Продаж завершено 20 грудня 2025.","Посилання веде на мінікурс, а звідти в передзапис нового потоку."],
+["Шапка Instagram","11,7 тис. підписників","Анкета передзапису і YouTube. Про безкоштовний мінікурс не видно, поки не відкриєш канал.","Перше посилання: «3 безкоштовні уроки». Анкета вже після них."],
+["Кодове слово","рілси по 100+ коментарів","Матеріал приходить у директ. Публічного Telegram-каналу, куди людина йде далі, я не знайшов.","Після слова людина в боті й у каналі, і їй можна нагадати."],
+["Ціна","запитують у закріпленому пості","На сайті тарифи описані без цін. Під постом питають вартість, відповідь іде в директ.","Бот веде новеньких до передзапису. Захочеш, додамо туди й ціну."],
+["Передзапис","10 обов'язкових полів","Є питання «звідки дізналась», але не видно, який саме рілс спрацював.","Джерело записує бот, тож анкету можна скоротити."]
+].map(r=>`<div class="row"><div><h3>${r[0]}</h3><span>${r[1]}</span></div><p>${r[2]}</p><p class="new">${r[3]}</p></div>`).join("");
+$("ideas").innerHTML=[
+["Блондинка в законі була. Тепер Міранда Прістлі","Ти питала, кого монтувати далі. Одна сцена, твоя анімація, а розбір прийому в боті.","ПРАДА"],
+["Надивленість, частина 4","Три кадри з кіно і як повторити їх у CapCut. Продовження серії, де глядачки вже знають правила.","КАДР"],
+["До / після: спочатку покажи нудний варіант","Три секунди сирого відео, потім твій таймлайн. Питання глядачці: що змінилось першим?","ТАЙМЛАЙН"],
+["Урок, який подивились найменше","Перший урок мінікурсу має 624 перегляди, третій 164. Розкажи, що пропустили інші.","ФІНАЛ"],
+["Ролик за 400 і за 1000 грн","Той самий вихідний матеріал, два чеки. Тема прямо з твоєї каруселі про академію.","ЧЕК"],
+["Новий пак фонів","Те саме подання, що двічі спрацювало, але свіжа добірка під зиму.","ЗИМА"]
+].map(r=>`<div><h3>${r[0]}</h3><p>${r[1]} Слово: <b>${r[2]}</b></p></div>`).join("");
+const f=x=>Math.round(x).toLocaleString("uk-UA"),NOW=164/624;
+const calc=()=>{const [v,a,b,c,d]=["v","a","b","c","d"].map(i=>+$(i).value);
+$("vo").textContent=f(v);$("ao").textContent=a+"%";$("bo").textContent=b+"%";$("co").textContent=c+"%";$("do").textContent=f(d);
+const start=Math.round(v*a/100),now=Math.round(start*NOW),then=Math.round(start*b/100),buy=Math.round(then*c/100);
+$("reach").textContent=f(then);
+$("cmp").textContent=`дійшли до третього уроку з ${f(start)}, хто почав. За нинішньої частки 26% було б ${f(now)}.`;
+$("money").textContent=`Покупок у цьому прикладі: ${f(buy)}, разом ${f(buy*d)} грн на місяць.`};
+for(const i of ["v","a","b","c","d"])$(i).oninput=calc;calc();
+}
+</script>
+</body>
+</html>
